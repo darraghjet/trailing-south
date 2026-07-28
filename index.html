@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seattle to San Diego · Aug 17 to 30, 2026</title>
+<meta name="description" content="Solo hiking route from the Olympic Peninsula home to San Diego by trail, shuttle and rail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E9EDE6;
+  --paper-2:#F3F5EF;
+  --ink:#12241E;
+  --ink-soft:#3C4F47;
+  --contour:#A8794A;
+  --water:#2C5C6B;
+  --overprint:#5B4B8A;
+  --rule:rgba(18,36,30,.16);
+  --rule-soft:rgba(18,36,30,.08);
+  --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Newsreader",Georgia,serif;
+  font-size:17px;
+  line-height:1.62;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+/* topo tint */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    repeating-linear-gradient(115deg,transparent 0 38px,rgba(168,121,74,.045) 38px 39px),
+    repeating-linear-gradient(115deg,transparent 0 152px,rgba(168,121,74,.07) 152px 153px);
+}
+.wrap{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:0 28px}
+
+/* ---------- utility type ---------- */
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--contour);font-weight:500;
+}
+h1,h2,h3,.disp{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:500;letter-spacing:.01em;line-height:1.03;margin:0}
+
+/* ---------- masthead ---------- */
+header.mast{padding:64px 0 0}
+.mast .kicker{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
+h1{font-size:clamp(50px,10.5vw,132px);text-transform:uppercase;margin:26px 0 0;font-weight:600}
+h1 .thin{font-weight:300;color:var(--ink-soft)}
+.subline{
+  display:flex;flex-wrap:wrap;gap:0 34px;margin:22px 0 0;
+  font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.06em;color:var(--ink-soft);
+}
+.subline b{color:var(--ink);font-weight:600}
+
+/* ---------- signature: elevation profile ---------- */
+.profile{margin:38px 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:20px 0 8px}
+.profile svg{width:100%;height:auto;display:block;overflow:visible}
+.pf-fill{fill:rgba(44,92,107,.13)}
+.pf-line{fill:none;stroke:var(--water);stroke-width:2;stroke-linejoin:round}
+.pf-node{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.pf-node.peak{fill:var(--overprint);stroke:var(--overprint)}
+.pf-label{font-family:"IBM Plex Mono",monospace;font-size:7px;fill:var(--ink-soft);letter-spacing:.04em}
+.pf-alt{font-family:"IBM Plex Mono",monospace;font-size:7.5px;fill:var(--overprint);font-weight:600}
+.pf-grid{stroke:var(--rule-soft);stroke-width:1}
+.pf-cap{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--contour);margin-top:6px}
+
+/* ---------- nav ---------- */
+nav.toc{
+  position:sticky;top:0;z-index:20;background:var(--paper);
+  border-bottom:1px solid var(--rule);margin-top:34px;
+}
+nav.toc ul{display:flex;gap:0;list-style:none;margin:0;padding:0;overflow-x:auto;max-width:var(--max);margin:0 auto;padding:0 28px}
+nav.toc a{
+  display:block;padding:13px 17px 12px;white-space:nowrap;text-decoration:none;color:var(--ink-soft);
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  border-bottom:2px solid transparent;
+}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--overprint);border-bottom-color:var(--overprint)}
+
+/* ---------- sections ---------- */
+section{padding:72px 0 0;scroll-margin-top:60px}
+.sechead{display:flex;align-items:baseline;gap:16px;border-bottom:1.5px solid var(--ink);padding-bottom:8px;margin-bottom:30px}
+.sechead h2{font-size:clamp(28px,4.4vw,46px);text-transform:uppercase}
+.sechead .num{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--contour);font-weight:600;letter-spacing:.1em}
+.lede{font-size:19.5px;max-width:66ch;color:var(--ink-soft);margin:0 0 30px}
+p{max-width:70ch}
+a{color:var(--overprint)}
+a:focus-visible,button:focus-visible{outline:2.5px solid var(--overprint);outline-offset:3px}
+
+/* ---------- itinerary route line ---------- */
+.route{position:relative;margin-left:0}
+.route::before{
+  content:"";position:absolute;left:66px;top:14px;bottom:14px;width:2px;
+  background:linear-gradient(var(--water),var(--contour));
+}
+.day{display:grid;grid-template-columns:66px 46px 1fr;gap:0 24px;padding:0 0 40px;position:relative}
+.day .stamp{text-align:right;padding-top:2px}
+.day .stamp .dnum{font-family:"Barlow Condensed",sans-serif;font-size:40px;font-weight:600;line-height:.9;display:block}
+.day .stamp .date{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--contour);letter-spacing:.08em;display:block;margin-top:3px}
+.day .node{position:relative}
+.day .node::after{
+  content:"";position:absolute;left:-1px;top:12px;width:14px;height:14px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--water);transform:translateX(-6px);
+}
+.day.big .node::after{background:var(--overprint);border-color:var(--overprint);width:18px;height:18px;transform:translateX(-8px);top:10px}
+.day.transit .node::after{border-style:dashed;border-color:var(--contour)}
+.day h3{font-size:27px;margin-bottom:6px}
+.day .meta{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--contour);margin:0 0 10px
+}
+.day .meta .hot{color:var(--overprint);font-weight:600}
+.day ul{margin:0;padding-left:18px}
+.day li{margin-bottom:5px}
+.day li::marker{color:var(--contour)}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;background:var(--paper-2);font-size:15px}
+th{
+  text-align:left;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;font-weight:600;padding:12px 14px;border-bottom:1.5px solid var(--ink);color:var(--ink)
+}
+td{padding:11px 14px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+td.n{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{border-top:1.5px solid var(--ink);font-weight:600;background:rgba(91,75,138,.07)}
+.pri{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;padding:2px 7px;border-radius:2px;letter-spacing:.1em;font-weight:600}
+.pri.now{background:var(--overprint);color:#fff}
+.pri.soon{background:var(--contour);color:#fff}
+.pri.later{background:rgba(18,36,30,.1);color:var(--ink-soft)}
+
+/* ---------- cards / columns ---------- */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:26px}
+.card{background:var(--paper-2);border:1px solid var(--rule);padding:22px 24px 24px}
+.card h3{font-size:22px;text-transform:uppercase;margin-bottom:12px;letter-spacing:.02em}
+.card ul{margin:0;padding-left:17px;font-size:15.5px}
+.card li{margin-bottom:6px}
+.card li::marker{color:var(--contour)}
+
+/* ---------- callouts ---------- */
+.flag{border-left:3px solid var(--overprint);background:rgba(91,75,138,.06);padding:16px 20px;margin:26px 0}
+.flag .eyebrow{color:var(--overprint);display:block;margin-bottom:6px}
+.flag p{margin:0;max-width:74ch}
+
+/* ---------- checklist ---------- */
+.check{list-style:none;padding:0;margin:0;columns:2;column-gap:34px}
+.check li{break-inside:avoid;padding:5px 0 5px 26px;position:relative;font-size:15.5px}
+.check li::before{
+  content:"";position:absolute;left:0;top:11px;width:12px;height:12px;
+  border:1.5px solid var(--ink-soft);border-radius:2px;background:var(--paper-2)
+}
+@media(max-width:640px){.check{columns:1}}
+
+/* ---------- footer ---------- */
+footer{margin-top:84px;border-top:1.5px solid var(--ink);padding:26px 0 70px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.printbtn{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  background:var(--ink);color:var(--paper);border:none;padding:11px 20px;cursor:pointer
+}
+.printbtn:hover{background:var(--overprint)}
+
+@media(max-width:720px){
+  .day{grid-template-columns:52px 30px 1fr;gap:0 14px}
+  .route::before{left:52px}
+  .day .stamp .dnum{font-size:30px}
+  .wrap{padding:0 18px}
+  nav.toc ul{padding:0 18px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{margin:15mm}
+  body::before,nav.toc,.printbtn{display:none!important}
+  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.42}
+  .wrap{max-width:100%;padding:0}
+  h1{font-size:40pt}
+  .profile{break-inside:avoid}
+  section{padding-top:20pt;break-inside:auto}
+  .sechead{break-after:avoid}
+  .day{break-inside:avoid;padding-bottom:14pt}
+  .card,.flag,.tablewrap{break-inside:avoid}
+  .cols{display:block}
+  .card{margin-bottom:12pt;border:1px solid #999;background:#fff}
+  table{background:#fff;font-size:9.5pt}
+  a{color:#000;text-decoration:none}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:7.5pt;color:#555;word-break:break-all}
+  .check{columns:2}
+  #packing,#cost,#weather{break-before:page}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="mast">
+  <div class="kicker">
+    <span class="eyebrow">Solo route dossier · v2 · dates locked</span>
+    <span class="eyebrow">14 days · no tent · one bag</span>
+  </div>
+  <h1>Trailing<br><span class="thin">South</span></h1>
+  <div class="subline">
+    <span><b>Mon 17 Aug</b> → <b>Sun 30 Aug 2026</b></span>
+    <span>Olympic Peninsula → Cascades → Columbia Gorge → Central Coast</span>
+    <span>Fly north · walk · ride home</span>
+  </div>
+
+  <!-- SIGNATURE: elevation + latitude profile -->
+  <div class="profile">
+    <svg viewBox="0 0 980 190" role="img" aria-label="Elevation profile of the trip, descending from 6,454 feet at Mount Angeles on day 2 to sea level in San Diego on day 14.">
+      <line class="pf-grid" x1="0" y1="20" x2="980" y2="20"/>
+      <line class="pf-grid" x1="0" y1="60" x2="980" y2="60"/>
+      <line class="pf-grid" x1="0" y1="100" x2="980" y2="100"/>
+      <line class="pf-grid" x1="0" y1="140" x2="980" y2="140"/>
+      <line class="pf-grid" x1="0" y1="150" x2="980" y2="150" stroke="rgba(18,36,30,.3)"/>
+      <path class="pf-fill" d="M20,150 L20,150 L88,18 L156,29 L224,150 L292,144 L360,45 L428,140 L496,124 L564,99 L632,68 L700,150 L768,118 L836,122 L904,150 L904,150 Z"/>
+      <polyline class="pf-line" points="20,150 88,18 156,29 224,150 292,144 360,45 428,140 496,124 564,99 632,68 700,150 768,118 836,122 904,150"/>
+      <g>
+        <circle class="pf-node" cx="20" cy="150" r="3.2"/>
+        <circle class="pf-node peak" cx="88" cy="18" r="4.2"/>
+        <circle class="pf-node peak" cx="156" cy="29" r="4.2"/>
+        <circle class="pf-node" cx="224" cy="150" r="3.2"/>
+        <circle class="pf-node" cx="292" cy="144" r="3.2"/>
+        <circle class="pf-node peak" cx="360" cy="45" r="4.2"/>
+        <circle class="pf-node" cx="428" cy="140" r="3.2"/>
+        <circle class="pf-node" cx="496" cy="124" r="3.2"/>
+        <circle class="pf-node" cx="564" cy="99" r="3.2"/>
+        <circle class="pf-node" cx="632" cy="68" r="3.2"/>
+        <circle class="pf-node" cx="700" cy="150" r="3.2"/>
+        <circle class="pf-node" cx="768" cy="118" r="3.2"/>
+        <circle class="pf-node" cx="836" cy="122" r="3.2"/>
+        <circle class="pf-node" cx="904" cy="150" r="3.2"/>
+      </g>
+      <g class="pf-alt">
+        <text x="88" y="11" text-anchor="middle">6,454</text>
+        <text x="360" y="38" text-anchor="middle">4,788</text>
+      </g>
+      <g class="pf-label" text-anchor="middle">
+        <text x="20" y="165">01</text><text x="88" y="165">02</text><text x="156" y="165">03</text>
+        <text x="224" y="165">04</text><text x="292" y="165">05</text><text x="360" y="165">06</text>
+        <text x="428" y="165">07</text><text x="496" y="165">08</text><text x="564" y="165">09</text>
+        <text x="632" y="165">10</text><text x="700" y="165">11</text><text x="768" y="165">12</text>
+        <text x="836" y="165">13</text><text x="904" y="165">14</text>
+      </g>
+      <g class="pf-label" text-anchor="middle" font-size="6.5">
+        <text x="88" y="178">MT ANGELES</text>
+        <text x="360" y="178">TENERIFFE</text>
+        <text x="632" y="178">CASCADE SUMMIT</text>
+        <text x="836" y="178">VALENCIA PK</text>
+      </g>
+    </svg>
+    <div class="pf-cap"><span>Port Angeles · 48°N</span><span>Highest point of each day</span><span>San Diego · 32°N</span></div>
+  </div>
+</header>
+</div>
+
+<nav class="toc" aria-label="Sections">
+  <ul>
+    <li><a href="#why">Why these dates</a></li>
+    <li><a href="#days">Day by day</a></li>
+    <li><a href="#book">Booking order</a></li>
+    <li><a href="#packing">Packing</a></li>
+    <li><a href="#fuel">Food and water</a></li>
+    <li><a href="#power">Power</a></li>
+    <li><a href="#reading">Reading and sound</a></li>
+    <li><a href="#cost">Cost</a></li>
+    <li><a href="#weather">Weather and smoke</a></li>
+    <li><a href="#forget">Easy to forget</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ WHY ============ -->
+<section id="why">
+  <div class="sechead"><span class="num">01</span><h2>Why these dates</h2></div>
+  <p class="lede">Two seasonal cutoffs decide this trip, and everything else bends around them.</p>
+  <div class="cols">
+    <div class="card">
+      <h3>Trailhead Direct</h3>
+      <p style="margin:0;font-size:15.5px">The Seattle to Mount Si shuttle runs weekends and holidays only, and its final day is Sunday 30 August. Teneriffe lands on Saturday 22 August, leaving a full week of season in reserve if anything slips.</p>
+    </div>
+    <div class="card">
+      <h3>Hurricane Ridge shuttle</h3>
+      <p style="margin:0;font-size:15.5px">Runs daily until 7 September. The one dollar fare carries you from sea level to 5,200 feet and stops at the Switchback and Lake Angeles trailheads on the way up. This is the whole reason a car free Olympic block works.</p>
+    </div>
+    <div class="card">
+      <h3>What 17 August buys</h3>
+      <p style="margin:0;font-size:15.5px">Clear of Labor Day at the back end. Past the point where Washington and Oregon schools return, so trails and lodging thin out as the trip goes on. And it is the earliest start that keeps every weekday dependency aligned.</p>
+    </div>
+  </div>
+  <div class="flag">
+    <span class="eyebrow">The tradeoff, stated plainly</span>
+    <p>Late August sits deeper into fire season than early August does. That is the real cost of this window and it is not small. The answer is not an earlier date, which buys almost nothing, but cancellable bookings plus a written fallback for the Gorge block. Both are below.</p>
+  </div>
+</section>
+
+<!-- ============ DAYS ============ -->
+<section id="days">
+  <div class="sechead"><span class="num">02</span><h2>Day by day</h2></div>
+  <p class="lede">Filled circles are the two summit days. Dashed circles are travel. Everything else is a walking day with a bed at the end of it.</p>
+
+  <div class="route">
+
+    <article class="day transit">
+      <div class="stamp"><span class="dnum">01</span><span class="date">MON 17 AUG</span></div>
+      <div class="node"></div>
+      <div class="body">
+        <h3>San Diego to Port Angeles</h3>
+        <p class="meta">Travel · four legs · aim to be walking by 6pm</p>
+        <ul>
+          <li>Earliest flight you can stand, SAN to SEA, roughly two and a half hours. A 6am or 7am departure turns this from a lost day into a half day.</li>
+          <li>Link light rail from the airport to Pioneer Square, about 40 minutes.</li>
+          <li>Walk ten minutes to Colman Dock, Pier 52. Washington State Ferry to Bainbridge Island, 35 minutes, walk on, no reservation.</li>
+          <li>Clallam Transit Strait Shot, route 123, from the Bainbridge terminal straight to Port Angeles, about two hours. Only a few runs a day, so pick your ferry to match the bus, not the other way round.</li>
+          <li>Evening: groceries for two trail days, and buy tomorrow's shuttle fare on the Token Transit app so the morning is frictionless.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="stamp"><span class="dnum">02</span><span class="date">TUE 18 AUG</span></div>
+      <div class="node"></div>
+      <div class="body">
+        <h3>Klahhane Ridge</h3>
+        <p class="meta">8 to 11 mi · <span class="hot">high point 6,454 ft</span> · no water on route</p>
+        <ul>
+          <li>First shuttle from Gateway Transit Center, 123 East Front Street.</li>
+          <li>Switchback Trail to Klahhane Ridge, with the Mount Angeles scramble as an optional add, then the ridge walk back toward the visitor area.</li>
+          <li>The day lodge burned down. There is no food and no reliable water at the top. Carry all of it.</li>
+          <li>Last shuttle down is late afternoon. Know the time before you start walking, not after.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="stamp"><span class="dnum">03</span><span class="date">WED 19 AUG</span></div>
+      <div class="node"></div>
+      <div class="body">
+        <h3>Lake Angeles and Heather Park</h3>
+        <p class="meta">13 mi · 5,000 ft gain · the first monster</p>
+        <ul>
+          <li>Full loop from the Lake Angeles and Switchback shuttle stops.</li>
+          <li>Softer alternative if the legs object: repeat the ridge and add Hurricane Hill, roughly ten miles with far less descent.</li>
+          <li>This is a descent heavy day. Poles are not optional given the glute.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="day transit">
+      <div class="stamp"><span class="dnum">04</span><span class="date">THU 20 AUG</span></div>
+      <div class="node"></div>
+      <div class="body">
+        <h3>Port Angeles to Seattle</h3>
+        <p class="meta">Travel · half day · restock reading</p>
+        <ul>
+          <li>Optional morning: Marymere Falls, or a flat harbour loop if the legs want gentle movement.</li>
+          <li>Strait Shot back to Bainbridge, ferry across to Seattle.</li>
+          <li>Check into Green Tortoise at Pike Place. Three nights.</li>
+          <li>Evening: Elliott Bay Book Company, ten minutes on foot. Buy the train book here. That is part of the trip, not an errand.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="stamp"><span class="dnum">05</span><span class="date">FRI 21 AUG</span></div>
+      <div class="node"></div>
+      <div class="body">
+        <h3>Discovery Park, deliberately easy</h3>
+        <p class="meta">5 flat mi · recovery · laundry and charging</p>
+        <ul>
+          <li>This day exists on purpose. It sits between two hard blocks and protects tomorrow.</li>
+          <li>Discovery Park loop via bus 33: bluffs, forest, a lighthouse and the Sound.</li>
+          <li>Alternative: water taxi to West Seattle and walk the Alki path.</li>
+          <li>Laundry at the hostel. Charge everything. Reread the shuttle times for tomorrow.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="day big">
+      <div class="stamp"><span class="dnum">06</span><span class="date">SAT 22 AUG</span></div>
+      <div class="node"></div>
+      <div class="body">
+        <h3>Mount Teneriffe</h3>
+        <p class="meta">13.8 mi · <span class="hot">3,800 ft · summit 4,788 ft</span> · carry all 3L</p>
+        <ul>
+          <li>Trailhead Direct from Capitol Hill or downtown, every 30 minutes. Contactless card tap works, no ORCA card needed.</li>
+          <li>Take the first shuttle. This is the hardest single day of the trip.</li>
+          <li>The streams on this route are dry by late August. Everything you drink comes up with you.</li>
+          <li>Bail out options share the same shuttle: Mount Si is eight miles, Little Si is five. Decide at the trailhead, not the night before.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="day transit">
+      <div class="stamp"><span class="dnum">07</span><span class="date">SUN 23 AUG</span></div>
+      <div class="node"></div>
+      <div class="body">
+        <h3>Seattle to Hood River</h3>
+        <p class="meta">Travel · two legs · small town landing</p>
+        <ul>
+          <li>Amtrak Cascades or FlixBus to Portland, roughly four hours. Take whichever is cheaper in a decent morning slot.</li>
+          <li>MAX from Union Station out to Gateway Transit Center.</li>
+          <li>Columbia Gorge Express to Hood River, about 70 minutes, up to eight round trips a day.</li>
+          <li>Check in, then walk the waterfront. Three nights here.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="stamp"><span class="dnum">08</span><span class="date">MON 24 AUG</span></div>
+      <div class="node"></div>
+      <div class="body">
+        <h3>Eagle Creek to Tunnel Falls</h3>
+        <p class="meta">12 mi return · shaded canyon · water all the way</p>
+        <ul>
+          <li>Gorge Express west to Cascade Locks, then roughly a mile and a half of connector to the trailhead.</li>
+          <li>Waterfall after waterfall, and at the far end you walk behind one. The best transit reachable trail in Oregon.</li>
+          <li>This is your heat proof day. Shade and running water the whole way, which matters if the Gorge is having one of its 100 degree spells.</li>
+          <li>The only place on the trip where the filter earns its weight.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="stamp"><span class="dnum">09</span><span class="date">TUE 25 AUG</span></div>
+      <div class="node"></div>
+      <div class="body">
+        <h3>Wahkeena, Multnomah, Devil's Rest</h3>
+        <p class="meta">9 to 10 mi · 2,450 ft · five waterfalls</p>
+        <ul>
+          <li>Gorge Express west to Multnomah Falls. The timed use permit applies to private vehicles, so you walk off the bus straight past the queue.</li>
+          <li>Wahkeena to Multnomah loop, extended up to Devil's Rest for the old growth and the springs.</li>
+          <li>During peak congestion the bus occasionally skips the Multnomah stop. Save the Columbia Area Transit number before you go: (541) 386 4202.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="day transit">
+      <div class="stamp"><span class="dnum">10</span><span class="date">WED 26 AUG</span></div>
+      <div class="node"></div>
+      <div class="body">
+        <h3>The Coast Starlight</h3>
+        <p class="meta">Roomette · the splurge · meals included</p>
+        <ul>
+          <li>Morning Gorge Express to Portland, MAX to Union Station.</li>
+          <li>Coast Starlight number 11 southbound, early afternoon out of Portland. Confirm the exact time when you book.</li>
+          <li>Sightseer lounge until the light goes. Dinner in the dining car is part of the sleeper fare.</li>
+          <li>Overnight the train crosses Klamath Falls around 12.45am, Dunsmuir 2.31am, Redding 4.12am, Sacramento 6.28am. The entire hundred degree inland corridor passes while you are asleep in a bed. That is the whole trick.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="day transit">
+      <div class="stamp"><span class="dnum">11</span><span class="date">THU 27 AUG</span></div>
+      <div class="node"></div>
+      <div class="body">
+        <h3>Wake up in California</h3>
+        <p class="meta">Arrive SLO 3.24pm · farmers market night</p>
+        <ul>
+          <li>Coffee in the lounge through the Bay and down the Salinas Valley.</li>
+          <li>Walk about fifteen minutes to HI Hostel Obispo, 1617 Santa Rosa Street. Three nights.</li>
+          <li>Thursday means the Higuera Street farmers market, 6pm to 9pm. Best small town market in California, and it is your dinner.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="stamp"><span class="dnum">12</span><span class="date">FRI 28 AUG</span></div>
+      <div class="node"></div>
+      <div class="body">
+        <h3>Bishop Peak and Cerro San Luis</h3>
+        <p class="meta">8 to 9 mi combined · morning marine layer</p>
+        <ul>
+          <li>Both trailheads are walkable or a short bus from downtown.</li>
+          <li>Bishop Peak is the best summit in town. Cerro San Luis pairs with it neatly.</li>
+          <li>Start early and the fog keeps you cool. Afternoon is for a pool, a coffee and a book.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="stamp"><span class="dnum">13</span><span class="date">SAT 29 AUG</span></div>
+      <div class="node"></div>
+      <div class="body">
+        <h3>Montaña de Oro</h3>
+        <p class="meta">7 to 9 mi · bluffs, sea caves, a summit over the Pacific</p>
+        <ul>
+          <li>RTA bus toward Los Osos. Weekend frequency is thin, so build the day around the timetable rather than the other way round.</li>
+          <li>Bluff Trail plus Valencia Peak. Ocean on one side the whole way.</li>
+          <li>Last night. Pack tonight so tomorrow is nothing but a train.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="day transit">
+      <div class="stamp"><span class="dnum">14</span><span class="date">SUN 30 AUG</span></div>
+      <div class="node"></div>
+      <div class="body">
+        <h3>Pacific Surfliner home</h3>
+        <p class="meta">SLO to San Diego · no airport · no rush</p>
+        <ul>
+          <li>Morning departure, arriving mid afternoon. Confirm at booking whether yours is a single seat ride or involves the Los Angeles transfer. Both are fine, but know which one you have.</li>
+          <li>Walk off at Santa Fe Depot. Fifteen minutes from home.</li>
+          <li>Nothing is scheduled after this. That is deliberate, because the Starlight runs late more often than not.</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section id="book">
+  <div class="sechead"><span class="num">03</span><h2>Booking order</h2></div>
+  <p class="lede">Work top down. The first three sell out; the rest have slack. Where it says flexible, pay the few extra dollars for it, because the fallback plan depends on being able to move.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>When</th><th>What</th><th>Where</th><th>Est.</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pri now">NOW</span></td><td><b>Coast Starlight roomette</b><br>Portland to San Luis Obispo, Wed 26 Aug</td><td class="n">amtrak.com<br>1 800 872 7245</td><td class="n">$400</td><td>Sleeper inventory is tiny in August. Book Value fare, not Saver, so you can move it. Coach fallback is roughly $60 to $90.</td></tr>
+        <tr><td><span class="pri now">NOW</span></td><td><b>Flight SAN to SEA</b><br>Mon 17 Aug, first departure</td><td class="n">Alaska or Southwest</td><td class="n">$150</td><td>Direct. Carry on only, so no bag fee and no baggage claim.</td></tr>
+        <tr><td><span class="pri now">NOW</span></td><td><b>Green Tortoise Hostel</b><br>20 to 22 Aug, three nights</td><td class="n">greentortoise.net</td><td class="n">$190</td><td>Pike Place. Weekend bunks go first. Free breakfast included.</td></tr>
+        <tr><td><span class="pri soon">SOON</span></td><td><b>Port Angeles motel</b><br>17 to 19 Aug, three nights</td><td class="n">Direct with the property</td><td class="n">$330</td><td>No hostel in town, so this is motels. Flagstone, Riviera Inn, Uptown Inn, Port Angeles Downtown Hotel. Choose one walkable to Gateway Transit Center.</td></tr>
+        <tr><td><span class="pri soon">SOON</span></td><td><b>Hood River lodging</b><br>23 to 25 Aug, three nights</td><td class="n">hoodriverhotel.com</td><td class="n">$420</td><td><b>Free cancellation is essential here.</b> This is the block you swap if the Gorge is smoked out.</td></tr>
+        <tr><td><span class="pri soon">SOON</span></td><td><b>HI Hostel Obispo</b><br>27 to 29 Aug, three nights</td><td class="n">hihostels.com</td><td class="n">$140</td><td>1617 Santa Rosa St. Kitchen on site, which is where the food budget gets rescued.</td></tr>
+        <tr><td><span class="pri soon">SOON</span></td><td><b>Pacific Surfliner</b><br>SLO to San Diego, Sun 30 Aug</td><td class="n">amtrak.com</td><td class="n">$55</td><td>Book in the same order as the roomette.</td></tr>
+        <tr><td><span class="pri later">LATER</span></td><td><b>Seattle to Portland</b><br>Sun 23 Aug</td><td class="n">amtrak.com or flixbus.com</td><td class="n">$35</td><td>Two to three weeks out is fine. Cascades is nicer, FlixBus is cheaper.</td></tr>
+        <tr><td><span class="pri later">LATER</span></td><td><b>America the Beautiful pass</b></td><td class="n">recreation.gov<br>877 444 6777</td><td class="n">$80</td><td>Shuttle riders still have to show park entrance payment. Pays for itself on this trip.</td></tr>
+        <tr><td><span class="pri later">LATER</span></td><td><b>Hurricane Ridge shuttle</b></td><td class="n">Token Transit app</td><td class="n">$1 each way</td><td>Buy on arrival evening.</td></tr>
+        <tr><td><span class="pri later">LATER</span></td><td><b>Columbia Gorge Express</b></td><td class="n">ridecatbus.org<br>(541) 386 4202</td><td class="n">low</td><td>Pay on board. No advance booking needed.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="flag">
+    <span class="eyebrow">On phone numbers</span>
+    <p>The numbers above are the ones that can be verified from public sources. Motel and hostel direct lines arrive in your booking confirmation, so book through the sites and save the confirmation email to your phone rather than trusting any number written down in advance.</p>
+  </div>
+</section>
+
+<!-- ============ PACKING ============ -->
+<section id="packing">
+  <div class="sechead"><span class="num">04</span><h2>Packing</h2></div>
+  <p class="lede">One 35 to 40 litre pack, carry on legal, no second bag. This works because you wash twice: once at Green Tortoise, once at the hostel in San Luis Obispo.</p>
+  <div class="cols">
+    <div class="card">
+      <h3>Worn on travel days</h3>
+      <ul><li>Trail runners</li><li>Hiking pants</li><li>Merino tee</li><li>Light fleece</li></ul>
+    </div>
+    <div class="card">
+      <h3>Clothing in the pack</h3>
+      <ul>
+        <li>Two more merino tees</li><li>Hiking shorts</li><li>Light joggers for evenings</li>
+        <li>Three pairs underwear, three pairs socks</li><li>Packable rain shell</li>
+        <li>Light puffy, because Hurricane Ridge mornings sit around 45 degrees</li>
+        <li>Sun hoodie, cap, sunglasses</li><li>Sandals for hostel showers</li><li>Swim shorts, doubling as backup shorts</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The gear that matters</h3>
+      <ul>
+        <li><b>Collapsible trekking poles.</b> Z fold so they sit inside the pack for the flight. Given the descent profile and the glute, these are the single most valuable item on the list.</li>
+        <li><b>Three litres of water capacity.</b> One hard bottle plus two soft flasks. This is up from two litres because late August dries the streams.</li>
+        <li>Squeeze filter, useful on Eagle Creek and nowhere else</li>
+        <li>Headlamp for early shuttle starts</li>
+        <li><b>Two N95 masks.</b> They weigh nothing and turn a smoke day from cancelled into merely unpleasant.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Small things, big returns</h3>
+      <ul>
+        <li>Leukotape, which beats moleskin every time</li>
+        <li>Ibuprofen, Imodium, plasters</li>
+        <li>Talc or anti chafe balm, non negotiable on 13 mile days</li>
+        <li>Sunscreen and the usual evening skincare in a small kit</li>
+        <li>Earplugs and eye mask. Green Tortoise sits above Pike Place and is not quiet.</li>
+        <li>Laundry detergent sheets</li>
+        <li>Buff, small pack towel</li>
+        <li>Sixty dollars in small bills. Some shuttles and laundromats are still analogue.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Deliberately not coming</h3>
+      <ul><li>Tent</li><li>Sleeping bag</li><li>Stove</li><li>Second pair of shoes</li><li>Jeans</li><li>Anything cotton</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUEL ============ -->
+<section id="fuel">
+  <div class="sechead"><span class="num">05</span><h2>Food and water</h2></div>
+  <p class="lede">One rule covers the whole trip: every hiking day you carry lunch plus 600 calories of margin, and you buy it the evening before. Never solve food in the morning.</p>
+  <div class="cols">
+    <div class="card">
+      <h3>Port Angeles</h3>
+      <ul><li>Safeway and Country Aire, both walkable. Buy two days at once.</li><li><b>There is no food at Hurricane Ridge since the lodge fire.</b> None. Carry everything both days.</li><li>Klahhane Ridge has no water either. Fill to capacity.</li></ul>
+    </div>
+    <div class="card">
+      <h3>Seattle</h3>
+      <ul><li>Pike Place is downstairs from your bunk.</li><li>Green Tortoise breakfast is included.</li><li>Teneriffe: all three litres go up with you.</li></ul>
+    </div>
+    <div class="card">
+      <h3>Hood River</h3>
+      <ul><li>Safeway in town for both trail lunches.</li><li>Eagle Creek runs year round and is the one reliable refill on the trip.</li><li>Rewards: pFriem on the waterfront, Broder Øst for breakfast.</li></ul>
+    </div>
+    <div class="card">
+      <h3>Train and coast</h3>
+      <ul><li>Roomette fare includes dinner, breakfast and lunch. Bring snacks and a couple of beers for the lounge anyway.</li><li>Thursday farmers market is dinner on arrival night.</li><li>Hostel kitchen plus Smart and Final: cook two of three dinners and the food budget comes back under control.</li></ul>
+    </div>
+    <div class="card">
+      <h3>Electrolytes</h3>
+      <ul><li>One sachet a day on hiking days. August, big mileage and your sweat rate all point the same direction.</li><li>Pack the whole box. It weighs nothing.</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POWER ============ -->
+<section id="power">
+  <div class="sechead"><span class="num">06</span><h2>Power</h2></div>
+  <p class="lede">This is a smaller problem than it feels like. You are at a wall socket every single night, including on the train.</p>
+  <div class="cols">
+    <div class="card">
+      <h3>Carry</h3>
+      <ul><li>One 20,000 mAh bank, roughly four phone charges</li><li>One 30 watt dual port wall charger</li><li>Two cables, because one always fails</li></ul>
+    </div>
+    <div class="card">
+      <h3>Download before you fly</h3>
+      <ul><li>Offline maps for the Olympic Peninsula, the Gorge and San Luis Obispo</li><li>Offline trail maps for all six named hikes</li><li>Playlists, audiobooks and Kindle books</li></ul>
+    </div>
+    <div class="card">
+      <h3>The one habit</h3>
+      <ul><li>Aeroplane mode the moment you start walking. Hurricane Ridge and Eagle Creek have no signal anyway, and a phone hunting for towers drains roughly three times faster.</li><li>Realistically you will never drop below half. Do not overbuy.</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ READING ============ -->
+<section id="reading">
+  <div class="sechead"><span class="num">07</span><h2>Reading and sound</h2></div>
+  <p class="lede">Two physical books, one of which starts on the plane. Everything else on the Kindle app. Restock in person at Elliott Bay on day four.</p>
+  <div class="cols">
+    <div class="card">
+      <h3>Books</h3>
+      <ul>
+        <li><b>Scrublands</b>, Chris Hammer. Outback noir, slow burning dread.</li>
+        <li><b>The Cold Cold Ground</b>, Adrian McKinty. Belfast, 1981. The series nobody in the States has read.</li>
+        <li><b>Five Decembers</b>, James Kestrel. Pacific war noir, long and immersive. Save it for the roomette.</li>
+        <li><b>The Hunter</b>, Tana French. Rural Irish menace, deadpan and patient.</li>
+        <li><b>Deep Water</b>, Patricia Highsmith. The original villain you cannot stop watching.</li>
+        <li><b>The Curve of Time</b>, M. Wylie Blanchet. A widow pilots her children up this exact coastline in the 1920s. Read it on the ferry, looking at the same water.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Playlists to build offline</h3>
+      <ul>
+        <li><b>Ferry, morning.</b> Fleet Foxes and Bon Iver, because they are from here. Gregory Alan Isakov, Novo Amor.</li>
+        <li><b>Summit push.</b> Whatever drives your hardest resistance rounds. No thinking required.</li>
+        <li><b>Sightseer lounge, dusk.</b> Khruangbin, Cigarettes After Sex, Mazzy Star, Chet Baker.</li>
+        <li><b>Coast home.</b> Lord Huron, My Morning Jacket, The Revivalists.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COST ============ -->
+<section id="cost">
+  <div class="sechead"><span class="num">08</span><h2>Cost</h2></div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Line</th><th>Estimate</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Flight, San Diego to Seattle</td><td class="n">$150</td><td>One way, carry on only</td></tr>
+        <tr><td>Local transit across the whole trip</td><td class="n">$85</td><td>Light rail, two ferries, Strait Shot, Hurricane Ridge shuttle, Trailhead Direct, MAX, Gorge Express, SLO buses</td></tr>
+        <tr><td>Seattle to Portland</td><td class="n">$35</td><td>Cascades or FlixBus</td></tr>
+        <tr><td>Coast Starlight roomette</td><td class="n">$400</td><td>Meals included. Coach saves roughly $320.</td></tr>
+        <tr><td>Surfliner home</td><td class="n">$55</td><td></td></tr>
+        <tr><td>Port Angeles, three nights</td><td class="n">$330</td><td>Motel, own room</td></tr>
+        <tr><td>Green Tortoise, three nights</td><td class="n">$190</td><td>Breakfast included</td></tr>
+        <tr><td>Hood River, three nights</td><td class="n">$420</td><td>The second splurge</td></tr>
+        <tr><td>HI Obispo, three nights</td><td class="n">$140</td><td>Kitchen on site</td></tr>
+        <tr><td>Park pass</td><td class="n">$80</td><td></td></tr>
+        <tr><td>Food</td><td class="n">$550</td><td>Groceries, hostel cooking, five restaurant meals, train meals already covered</td></tr>
+        <tr><td>Gear you may still need</td><td class="n">$150 to $250</td><td>Poles, battery bank, third flask, merino</td></tr>
+        <tr><td>Buffer, beer, bookshop damage</td><td class="n">$200</td><td>Be honest about the bookshop</td></tr>
+        <tr class="total"><td>Total</td><td class="n">$2,800 to $3,000</td><td>Coach instead of a roomette plus a motel in Hood River brings it to roughly $2,200. Not recommended. The roomette is the trip.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ WEATHER ============ -->
+<section id="weather">
+  <div class="sechead"><span class="num">09</span><h2>Weather and smoke</h2></div>
+  <p class="lede">2026 is a worse than average fire year in the Pacific Northwest, driven by a warm winter, a dry spring and very low snowpack. Above normal fire potential is forecast across all of Oregon and Washington through August and September. Plan for it rather than hoping around it.</p>
+
+  <div class="cols">
+    <div class="card">
+      <h3>Smoke resilience, ranked</h3>
+      <ul>
+        <li><b>Olympics.</b> Most resilient. North slope, marine air off the Strait usually clears it. Your safest days are also your first.</li>
+        <li><b>San Luis Obispo.</b> Effectively immune. Coastal, wrong side of everything.</li>
+        <li><b>Seattle.</b> Moderate. Gets regional smoke but usually thinner than the interior.</li>
+        <li><b>Columbia Gorge.</b> Most exposed. It is a wind funnel between two ranges and it channels smoke from anywhere inland. Hood River sits at the dry eastern end.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The Gorge fallback, written down now</h3>
+      <ul>
+        <li>Trigger: air quality above 150, or an active closure on InciWeb, checked 72 hours before day seven.</li>
+        <li>Swap to the Oregon Coast. Bus to Lincoln City or Tillamook and hike Cascade Head, Cape Lookout and the Oswald West headlands.</li>
+        <li>Cool marine air, roughly 60 degrees all August, and the most smoke resistant terrain on the West Coast.</li>
+        <li>Or simply add the nights to Port Angeles and San Luis Obispo, both of which reward more time.</li>
+        <li>This only works if the Hood River booking is cancellable. That is why it is flagged in the booking table.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Heat</h3>
+      <ul>
+        <li>Hood River is the hot spot on the route and regularly passes 100 degrees in late August.</li>
+        <li>Eagle Creek is shaded with running water, so it is the heat proof day. Wahkeena and Devil's Rest is mostly forest and also fine.</li>
+        <li><b>Do not add Dog Mountain.</b> Exposed, south facing, and genuinely miserable in these conditions.</li>
+        <li>Hurricane Ridge at 5,200 feet stays cool. San Luis Obispo has its marine layer.</li>
+        <li>The roomette solves the inland corridor, and that logic gets stronger in late August, not weaker.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Water, and why capacity went up</h3>
+      <ul>
+        <li>Late August is peak dry. This is the real difference from an early August trip.</li>
+        <li>Klahhane Ridge: no water at all.</li>
+        <li>Teneriffe: streams are finished by now. Carry all three litres.</li>
+        <li>Eagle Creek: reliable year round, and the only place the filter matters.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Other conditions</h3>
+      <ul>
+        <li>Hurricane Ridge socks in on some mornings. Two days up there means one is likely clear. Do not panic on day two.</li>
+        <li>The Coast Starlight runs late in the best of conditions, and August adds heat related slow orders through the Dunsmuir corridor. Nothing is scheduled after your arrival home, which is the protection.</li>
+        <li>Snow is entirely gone from the Olympic high routes by now. Wildflowers are past peak, which is a small loss.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Check these, not the general forecast</h3>
+      <ul>
+        <li>fire.airnow.gov for current air quality</li>
+        <li>wasmoke.blogspot.com, the Washington Smoke Blog, written by agency meteorologists</li>
+        <li>Oregon Smoke Blog for the Gorge</li>
+        <li>InciWeb for actual trail and park closures</li>
+        <li>gacc.nifc.gov/nwcc for seven day fire potential</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORGET ============ -->
+<section id="forget">
+  <div class="sechead"><span class="num">10</span><h2>Easy to forget</h2></div>
+  <ul class="check">
+    <li>Book Value fares, not Saver. Saver is nonrefundable and the whole fallback plan depends on flexibility.</li>
+    <li>Set expectations at work before you go. You are reachable everywhere except roughly six hours a day on trail.</li>
+    <li>Set an auto reply with your actual response windows in it.</li>
+    <li>Check air quality five days out, then again at 72 hours.</li>
+    <li>Tell someone at home which mountain you are on, every morning. Solo trip, remote trails.</li>
+    <li>Download everything offline before you leave the house.</li>
+    <li>Real photo ID for the flight. No passport needed anymore.</li>
+    <li>Confirm the last Hurricane Ridge shuttle time on arrival evening, not on the mountain.</li>
+    <li>Contactless card tap works on King County Metro. No ORCA card needed.</li>
+    <li>Save the Columbia Area Transit number in your phone: (541) 386 4202.</li>
+    <li>Save every booking confirmation as an offline screenshot, not just an email.</li>
+    <li>Decide the Teneriffe versus Mount Si question at the trailhead, based on how the legs feel.</li>
+  </ul>
+  <p style="margin-top:34px"><button class="printbtn" onclick="window.print()">Print this page</button></p>
+</section>
+
+<footer>
+  <span>Trailing South · Aug 17 to 30, 2026</span>
+  <span>Route dossier v2</span>
+</footer>
+
+</div>
+</body>
+</html>
